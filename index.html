@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading, Writing and Computing Biology — an interactive guide</title>
+<meta name="description" content="An interactive companion to the explainer on synthetic biology, sequencing and omics, structural biology and computational biology, with a working model of the design-build-test-learn cycle, the economics around it, and the trade and export-control position.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandrow">
+      <span class="mark"><span class="dot"></span>Reading, Writing and Computing Biology</span>
+      <span class="kicker">Interactive companion</span>
+      <span class="spacer"></span>
+      <span class="topnote">November 2026 · no background in biology assumed</span>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= 1. START ================= -->
+<section class="panel" id="p-start" role="tabpanel">
+  <div class="pagehead">
+    <div class="eyebrow">Start here</div>
+    <h1>Biology has become something that can be read, written and modelled on a computer</h1>
+    <p class="lede">This guide explains the tools that make that possible, and then lets the reader run them.
+      It starts with cells and DNA, works up to gene editing, sequencing, mass spectrometry, cryo-electron
+      microscopy and structure prediction, and ends with a model of how fast a country can go round the loop
+      that joins them. Every number used anywhere here is listed with its source on the last tab.</p>
+  </div>
+
+  <div class="grid g-23">
+    <div class="stack">
+      <div class="card">
+        <h3>The five facts the rest of this rests on</h3>
+        <div class="sub">Worth reading once. Everything later refers back to them.</div>
+        <div id="fiveFacts"></div>
+      </div>
+      <div class="callout q">
+        <div class="ch">Why an economist or an official should care</div>
+        Almost every product in the bioeconomy works through four kinds of molecule: DNA, RNA, proteins and
+        small molecules called metabolites. A vaccine teaches antibodies to recognise a protein. A biosimilar
+        is a copy of a protein drug. An industrial enzyme in detergent breaks down stains. A drought-tolerant
+        rice carries a changed gene. The instruments and methods that read, write and model those four
+        molecules are the capital equipment of the sector, in the same sense that machine tools are the
+        capital equipment of engineering.
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <h3>How this guide is laid out</h3>
+        <div class="sub">Eleven tabs. The first four explain the biology and the instruments, the next five are the model and what follows from it, and the last two hold the recommendations and the sources.</div>
+        <div id="tabGuide"></div>
+      </div>
+      <div class="card">
+        <h3>What the interactive parts do, in plain words</h3>
+        <div class="prose" style="font-size:13.2px">
+          <p><b>Sliders</b> change an assumption. The numbers, charts and written readouts next to them
+            recompute as the slider moves, so the effect of a change is visible rather than described.</p>
+          <p><b>The model lab</b> holds a model of one trip round the design-build-test-learn loop. It works
+            out how long the trip takes, how often it succeeds, what it costs and where the time goes.</p>
+          <p><b>The simulation</b> shows the same thing as a crowd of individual projects moving between
+            stations, with queues piling up and clearing. The equations give the average; the simulation
+            shows the traffic.</p>
+          <p><b>The derivation tab</b> builds the model up one line at a time and explains, for each
+            quantity, where the number came from and why any exponent takes the value it does.</p>
+          <p><b>Pathways</b> turns whatever settings have been chosen into a description in words, with
+            recommendations that follow from the settings rather than from a fixed list.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Where India stands on each group of tools</h3>
+    <div class="sub">A summary of the position, drawn from the explainer and from the sources on the last tab. The gaps column is what the model later tries to quantify.</div>
+    <div class="tablewrap"><table id="summaryTable"></table></div>
+  </div>
+</section>
+
+<!-- ================= 2. WRITING BIOLOGY ================= -->
+<section class="panel" id="p-write" role="tabpanel">
+  <div class="pagehead">
+    <div class="eyebrow">Part one · Writing</div>
+    <h1>Synthetic biology: designing, building and changing living things</h1>
+    <p class="lede">Synthetic biology treats DNA as something that can be written on purpose and then put
+      into a cell, so the cell makes something new or behaves differently. A project goes round a cycle:
+      design a sequence, build it, put it in a cell, test what happens, learn, design again. Laboratories
+      that run that cycle with robots are called biofoundries.</p>
+  </div>
+
+  <div class="scrolltab" id="writeNav"></div>
+
+  <!-- 2.1 from gene to protein -->
+  <div class="card" id="w-central">
+    <h3>From a string of letters to a working molecule</h3>
+    <div class="sub">Step through the sequence below to see how a cell turns DNA into a protein. This is the
+      process every tool later in the guide either reads, writes or predicts.</div>
+    <div class="grid g-32">
+      <div>
+        <div style="background:var(--brand-soft2);border:1px solid #F0DCE3;border-radius:10px;padding:13px">
+          <div class="tiny" style="margin-bottom:6px">DNA, one strand, read three letters at a time</div>
+          <div class="dnastrip" id="dnaStrip"></div>
+          <div id="cbStage2" style="margin-top:12px"></div>
+          <div id="cbStage3" style="margin-top:12px"></div>
+          <div id="cbStage4" style="margin-top:12px"></div>
+        </div>
+        <div class="stepper">
+          <button class="btn sm" id="dnaPrev">Back</button>
+          <button class="btn sm p" id="dnaNext">Next step</button>
+          <span class="stepdots" id="dnaDots"></span>
+          <span class="tiny" id="dnaLabel"></span>
+        </div>
+      </div>
+      <div class="prose" style="font-size:13.2px">
+        <div id="dnaExplain"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.2 assembly -->
+  <div class="card" id="w-assembly">
+    <h3>DNA assembly: joining short pieces into working ones</h3>
+    <div class="sub">Short strands are made chemically, one letter at a time. Longer pieces are copied from
+      existing DNA by PCR or ordered from a supplier. The methods below join them.</div>
+    <div class="grid g3" id="assemblyCards"></div>
+    <div class="callout w" style="margin-top:12px">
+      <div class="ch">Where this binds in India</div>
+      Most custom DNA used in Indian laboratories is ordered from abroad and takes days or weeks to arrive,
+      which lengthens every design cycle. Benchtop machines that make DNA with enzymes in a laboratory's own
+      building began reaching India through distributors in 2026. Enzymes are needed for both PCR and
+      assembly, and they are among the most China-dependent lines in India's import basket:
+      <b id="enzShareInline">—</b> of enzyme imports came from China in 2025. The model lab puts a number on
+      what that wait costs.
+    </div>
+  </div>
+
+  <!-- 2.3 editing -->
+  <div class="card" id="w-editing">
+    <h3>Genetic engineering: moving genes in, and editing genes in place</h3>
+    <div class="grid g2">
+      <div class="prose" style="font-size:13.2px">
+        <p><b>The older method.</b> Since the 1970s a gene from one organism could be inserted into another.
+          Insulin for diabetics has been made this way since the 1980s, by putting the human insulin gene
+          into bacteria or yeast. Bt cotton, approved in India in 2002, carries a gene from a soil bacterium
+          that makes a protein toxic to bollworms.</p>
+        <p><b>Editing in place.</b> Newer tools change a chosen spot in an organism's own DNA. The best known
+          is CRISPR-Cas9, which won the 2020 Nobel Prize in Chemistry. It has two parts: a short guide RNA
+          that matches the target sequence, and the Cas9 protein, which cuts where the guide binds. When the
+          cell repairs the cut it often makes small errors that switch the gene off. If a repair template is
+          supplied, the cell copies in the change that was wanted instead.</p>
+        <p><b>Finer tools.</b> Base editors change a single letter without cutting both strands. Prime
+          editors write short new sequences into a chosen place. Both reduce unwanted changes elsewhere.</p>
+      </div>
+      <div>
+        <div class="tiny" style="margin-bottom:7px">Pick an edit class to see what it leaves behind and how India's rules treat it.</div>
+        <div class="seg" id="sdnSeg" style="margin-bottom:11px"></div>
+        <div id="sdnOut"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.4 directed evolution -->
+  <div class="card" id="w-evolution">
+    <h3>Directed evolution: letting selection do the designing</h3>
+    <div class="sub">Designing a better protein from first principles is difficult, because a small change in
+      sequence can change the shape in ways that are hard to predict. Directed evolution sidesteps that.
+      Make many slightly different versions, test them, keep the best, repeat. Frances Arnold won the 2018
+      Nobel Prize in Chemistry for the method.</div>
+    <div class="grid g-32">
+      <div>
+        <div class="ctl">
+          <div class="top"><label for="deLib">Variants made in each round</label><span class="out" id="deLibOut"></span></div>
+          <input type="range" id="deLib" min="2" max="7" step="0.1" value="5">
+          <div class="hint">Error-prone PCR, site-saturation mutagenesis and DNA shuffling can produce millions of variants. The dial is in powers of ten.</div>
+        </div>
+        <div class="ctl">
+          <div class="top"><label for="deScreen">Variants that can actually be tested</label><span class="out" id="deScreenOut"></span></div>
+          <input type="range" id="deScreen" min="2" max="7" step="0.1" value="4">
+          <div class="hint">Plates let a few thousand through. Flow cytometers sort single cells by fluorescence and reach millions. Droplets in oil act as millions of tiny test tubes.</div>
+        </div>
+        <div class="ctl">
+          <div class="top"><label for="deRounds">Rounds of selection</label><span class="out" id="deRoundsOut"></span></div>
+          <input type="range" id="deRounds" min="1" max="12" step="1" value="5">
+          <div class="hint">Each round keeps the best variants and uses them as the starting point for the next.</div>
+        </div>
+      </div>
+      <div class="stack">
+        <div id="deChart"></div>
+        <div class="readout" id="deOut"></div>
+      </div>
+    </div>
+    <div class="callout i" style="margin-top:12px">
+      <div class="ch">Why this matters for India's industrial side</div>
+      Evolved enzymes make drugs such as sitagliptin with fewer steps and less waste, and they go into
+      detergents and biofuel production. India's BioIndustrial segment is the largest part of its
+      bioeconomy by value and makes few novel bio-based products, so enzyme engineering is one of the
+      shorter routes from volume to value. It needs high-throughput screening instruments, which India
+      imports, and some of those, including high-parameter flow cytometers, went under tighter United
+      States export rules in January 2025.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. READING BIOLOGY ================= -->
+<section class="panel" id="p-read" role="tabpanel">
+  <div class="pagehead">
+    <div class="eyebrow">Part two · Reading</div>
+    <h1>Sequencing, omics and structural biology: finding out what is actually there</h1>
+    <p class="lede">If synthetic biology writes biology, this group reads it. What DNA does a cell carry,
+      which genes are switched on, which proteins and small molecules are present, and what shape does each
+      protein take. These are the instruments that the model later treats as the scarce asset.</p>
+  </div>
+
+  <div class="scrolltab" id="readNav"></div>
+
+  <div class="card" id="r-seq">
+    <h3>Sequencing: working out the order of the letters</h3>
+    <div class="grid g-23">
+      <div class="prose" style="font-size:13.2px">
+        <p><b>Sanger sequencing</b>, the first practical method, reads one fragment of up to about a thousand
+          letters at a time. It is still used to check a single gene. The Human Genome Project used it and
+          finished in 2003, after 13 years and about $2.7 billion.</p>
+        <p><b>Short-read sequencing</b> arrived in the late 2000s. Machines read hundreds of millions of short
+          fragments at once, in parallel, and software stitches the overlaps together. A whole human genome
+          now costs a few hundred dollars on a large machine and takes about a day.</p>
+        <p><b>Long-read sequencing</b> reads fragments of tens of thousands of letters. One approach passes
+          DNA through a tiny pore and measures the change in electric current, and some of those machines
+          plug into a laptop. Long reads resolve repetitive stretches and large rearrangements that short
+          reads miss.</p>
+        <p><b>RNA sequencing</b> converts a cell's RNA back into DNA and sequences that, which shows which
+          genes are switched on and how strongly, in a tissue or in one cell. It is how the genes a tumour
+          is using can be listed.</p>
+      </div>
+      <div class="stack">
+        <div class="card" style="box-shadow:none">
+          <h4>The cost of reading one human genome</h4>
+          <div id="seqCostChart"></div>
+          <div class="chartnote" id="seqCostNote"></div>
+        </div>
+        <div class="grid g2">
+          <div class="stat accent"><div class="lab">Human Genome Project</div><div class="val" id="st-hgp"></div><div class="note">13 years, finished 2003</div></div>
+          <div class="stat teal"><div class="lab">Production cost by 2022</div><div class="val" id="st-genome"></div><div class="note">about a day on a large machine</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout w" style="margin-top:12px">
+      <div class="ch">India's position</div>
+      <span id="genomeIndiaBlurb"></span>
+    </div>
+  </div>
+
+  <div class="card" id="r-omics">
+    <h3>Omics: measuring everything of one kind at once</h3>
+    <div class="sub">"Omics" means measuring all, or a large share, of one kind of molecule in a sample
+      together. Select a layer to see what it measures, what instrument it needs and what it is used for.</div>
+    <div class="grid g-23">
+      <div>
+        <div class="seg" id="omicsSeg" style="margin-bottom:12px"></div>
+        <div id="omicsOut"></div>
+      </div>
+      <div>
+        <div id="omicsDiagram"></div>
+        <div class="chartnote">Each layer sits closer to what a cell is actually doing than the one above it.
+          DNA says what a cell could do. RNA says which instructions are being read. Proteins do the work.
+          Metabolites are the output.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="r-struct">
+    <h3>Structural biology: finding the shape</h3>
+    <div class="sub">A drug usually works by fitting into a pocket on a protein, so knowing the exact
+      three-dimensional shape, down to the position of individual atoms, lets chemists design molecules that
+      fit. Three methods find those shapes, and they suit different problems.</div>
+    <div class="grid g3" id="structCards"></div>
+
+    <div class="grid g-32" style="margin-top:16px">
+      <div>
+        <h4 style="margin-bottom:4px">How the methods have traded places</h4>
+        <div class="chartnote" style="margin-top:0;margin-bottom:8px">New protein structures released in the
+          Protein Data Bank each year, by method. X-ray crystallography has been flat since about 2016.
+          Electron microscopy went from a rounding error to the largest single source of new structures.</div>
+        <div id="pdbChart"></div>
+        <div class="legend" id="pdbLegend"></div>
+      </div>
+      <div class="stack">
+        <div class="stat sand"><div class="lab">Electron microscopy, share of new protein structures</div>
+          <div class="val" id="st-em"></div><div class="note" id="st-em-note"></div></div>
+        <div class="stat"><div class="lab">Experimental structures in the Protein Data Bank</div>
+          <div class="val" id="st-pdb"></div><div class="note">entries containing at least one protein chain</div></div>
+        <div class="stat accent"><div class="lab">Predicted structures in the AlphaFold database</div>
+          <div class="val" id="st-afdb"></div><div class="note" id="st-afdb-note"></div></div>
+        <div class="callout i">
+          <div class="ch">Reading the two numbers together</div>
+          Prediction has not replaced measurement. The year with the most experimental structures ever
+          released was 2025, four years after the prediction database opened. Predictions are computed
+          models and experimental structures are the reference they are tested against, which is why
+          a country that only predicts cannot check its own work.
+        </div>
+      </div>
+    </div>
+    <div class="callout w" style="margin-top:12px">
+      <div class="ch">The instrument problem</div>
+      The top cryo-electron microscopes run at 300 kilovolts, cost several million dollars, need buildings
+      without vibration, and produce terabytes of data in a session. India has about seven national
+      facilities with such microscopes, at NCBS-inStem, IISc, RCB, IIT Bombay, IIT Kanpur, IIT Madras and
+      the Bose Institute. The Indus-2 synchrotron at Indore has a protein crystallography beamline, and
+      Indian groups also use facilities abroad. Seven facilities for a country of this size is the single
+      tightest number in this whole guide, and the model lab shows what it does to a queue.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. COMPUTING BIOLOGY ================= -->
+<section class="panel" id="p-compute" role="tabpanel">
+  <div class="pagehead">
+    <div class="eyebrow">Part three · Computing</div>
+    <h1>Computational biology: predicting shapes and designing new molecules</h1>
+    <p class="lede">Computers are used to predict how biological molecules behave and to design new ones.
+      This part of the field has changed more in the last five years than in the thirty before, mainly
+      because of machine learning. It is also the step where India is least constrained.</p>
+  </div>
+
+  <div class="grid g-23">
+    <div class="stack">
+      <div class="card">
+        <h3>The problem that was open for fifty years</h3>
+        <div class="prose" style="font-size:13.2px">
+          <p>A protein's shape follows from its sequence of amino acids, and that shape decides what the
+            protein does. Working out the shape from the sequence alone was an open problem from the 1960s.
+            Solving it mattered because sequencing is cheap while measuring a structure is slow and
+            expensive, so a working predictor would supply shapes for millions of proteins no experiment
+            had looked at.</p>
+          <p>In 2020 AlphaFold 2 predicted structures with accuracy close to experiment in an international
+            blind test. It learned from the structures in the Protein Data Bank and from patterns across
+            millions of related sequences. The prediction database, run with the European Bioinformatics
+            Institute, is free to use and now holds more than 240 million predicted structures. The 2024
+            Nobel Prize in Chemistry went to the prediction work and to the design of new proteins.
+            AlphaFold 3, released in 2024, extends prediction to how proteins interact with DNA, RNA and
+            small drug-like molecules.</p>
+          <p><b>Design runs the other way.</b> Prediction goes from sequence to shape. Design starts from
+            the shape or the function wanted and finds a sequence that will fold into it. Tools such as
+            RFdiffusion and ProteinMPNN generate new shapes and the sequences to build them. Designed
+            proteins are in testing as vaccines, as binders that block toxins, and as enzymes for reactions
+            that never evolved.</p>
+          <p><b>What still needs a laboratory.</b> Every design has to be made and tested. A fraction work,
+            and the test results are what improve the next round. That is why computational biology needs
+            biofoundries and measurement capacity beside the computers, and it is the reason this guide
+            ends in a model of the whole loop rather than in a model of the prediction step.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>The three design tasks that pay for themselves first</h3>
+        <div class="grid g3" id="designTasks"></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <h3>Prediction against measurement</h3>
+        <div class="sub">Same two series as on the reading tab, on a log scale, so the gap in coverage and the continued growth in measurement are both visible.</div>
+        <div id="predVsExpChart"></div>
+        <div class="legend" id="predLegend"></div>
+      </div>
+
+      <div class="card">
+        <h3>Broad life-science models, and why access is an infrastructure question</h3>
+        <div class="prose" style="font-size:13.2px">
+          <p>Large language models trained on scientific papers, databases and laboratory protocols, and
+            connected to scientific software, can summarise evidence across thousands of papers, suggest
+            hypotheses, plan experiments, write analysis code and interpret results. GPT-Rosalind, launched
+            in April 2026 and named after Rosalind Franklin, is one such model, offered to qualified
+            organisations under a trusted-access programme and opened to eligible organisations worldwide in
+            September 2026. Other groups have built narrower models trained directly on DNA or protein
+            sequences.</p>
+          <p>Because such models could assist dangerous biology as well as useful biology, their makers
+            restrict access and screen users. For an Indian institution, eligibility and the terms attached
+            to it become part of its research infrastructure, in the same way that an export licence for an
+            instrument is.</p>
+        </div>
+        <div class="grid g2" style="margin-top:10px">
+          <div class="stat teal"><div class="lab">Subsidised GPUs on the IndiaAI portal</div><div class="val" id="st-gpu"></div><div class="note" id="st-gpu-note"></div></div>
+          <div class="stat"><div class="lab">Bio-AI hubs recommended for support</div><div class="val" id="st-bioai"></div><div class="note" id="st-bioai-note"></div></div>
+        </div>
+        <div class="callout q" style="margin-top:11px">
+          <div class="ch">The finding this sets up</div>
+          Computing is the step where India is least short. What is scarcer is Indian biological data to
+          train and check models on, and the laboratory capacity to test what the models propose. The model
+          lab lets both of those be moved separately from compute, and the result is the same each time:
+          moving compute alone changes very little.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. THE CYCLE ================= -->
+<section class="panel" id="p-cycle" role="tabpanel">
+  <div class="pagehead">
+    <div class="eyebrow">Part four · The loop</div>
+    <h1>The three groups of tools are one working cycle</h1>
+    <p class="lede">Computational biology proposes a design. Synthetic biology builds it. Sequencing, omics
+      and structural biology read the result. The measurements go back into the computer and improve the
+      next design. A country's speed in biotechnology is how fast it can complete that loop, and a weakness
+      at any one step slows the whole of it.</p>
+  </div>
+
+  <div class="grid g-23">
+    <div class="stack">
+      <div class="card">
+        <h3>One trip round the loop</h3>
+        <div class="sub">The ring is drawn to scale: each arc is as long as that stage takes, using the
+          current settings from the model lab. Change anything there and this redraws.</div>
+        <div id="cycleLoop"></div>
+        <div class="stagebar" id="cycleStageBar" style="margin-top:6px"></div>
+        <div class="legend" id="cycleLegend"></div>
+      </div>
+      <div class="callout q">
+        <div class="ch">The part that surprises people</div>
+        <span id="feedbackBlurb"></span>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card" style="padding-bottom:10px">
+        <h3>Watch the traffic</h3>
+        <div class="sub">Each dot is one project. Dots circle a station while they are being worked on, and
+          pile up underneath it while they wait. Hollow dots are samples sent abroad for measurement. The
+          station outline turns amber and then red as it fills up. Instrument counts on screen are scaled
+          down from the national settings by the same factor as the number of projects, so the congestion
+          here matches the congestion in the equations.</div>
+        <div class="simwrap">
+          <div class="simbar">
+            <button class="btn sm p" id="simRun">Run</button>
+            <button class="btn sm" id="simReset">Reset</button>
+            <span class="sp">Speed <input type="range" id="simSpeed" min="1" max="12" step="1" value="3"></span>
+            <span class="sp" id="simStats"></span>
+          </div>
+          <canvas id="simCanvas"></canvas>
+        </div>
+        <div style="margin-top:8px">
+          <canvas id="simTrace" style="height:110px"></canvas>
+        </div>
+        <div class="chartnote">The three lines are the average observed cycle length in days, the number of
+          projects waiting anywhere in the system, and the running count of validated designs divided by
+          ten so it fits on the same scale.</div>
+        <div class="callout w" style="margin-top:10px">
+          <div class="ch">The two numbers will not match, and the gap is the interesting part</div>
+          <span id="simVsEq"></span>
+        </div>
+      </div>
+      <div class="callout i">
+        <div class="ch">How to use the simulation</div>
+        Start it with the default settings and watch where the dots collect. Then open the model lab, raise
+        the share of instrument time that outside users can book, and come back. The pile under the
+        structure station is the thing to watch.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>What each stage needs, and what India has</h3>
+    <div class="tablewrap"><table id="stageTable"></table></div>
+  </div>
+</section>
+
+<!-- ================= 6. MODEL LAB ================= -->
+<section class="panel" id="p-lab" role="tabpanel">
+  <div class="pagehead">
+    <div class="eyebrow">Model lab</div>
+    <h1>Set the conditions and watch the cycle respond</h1>
+    <p class="lede">The controls on the left are the model's assumptions. Everything on the right is
+      calculated from them. Nothing is stored or sent anywhere. The derivation tab explains where each
+      starting value comes from, and the pathways tab turns whatever is set here into a description and a
+      set of recommendations.</p>
+  </div>
+
+  <div class="btnrow" style="margin-bottom:14px" id="presetRow"></div>
+
+  <div class="grid g-sidebar">
+    <aside class="sidebar card" id="controls"></aside>
+
+    <div class="stack">
+      <div class="readout">
+        <div class="bigline" id="labHeadline"></div>
+        <div class="grid g4" style="margin-top:13px" id="labTiles"></div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3>Where the time goes</h3>
+          <div class="sub">One cycle, broken into its four stages.</div>
+          <div class="stagebar" id="labStageBar"></div>
+          <div class="legend" id="labStageLegend"></div>
+          <div style="margin-top:12px" id="labStageDetail"></div>
+        </div>
+        <div class="card">
+          <h3>The live equation</h3>
+          <div class="sub">The same formula as on the derivation tab, with the current numbers substituted in.</div>
+          <div class="formula live" id="labFormula"></div>
+          <div class="chartnote" id="labFormulaNote"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Instrument queues</h3>
+        <div class="sub">Utilisation is the share of bookable instrument time already taken. Waiting time
+          climbs steeply as it approaches 100%, which is why the last few per cent of capacity are worth
+          more than the first.</div>
+        <div class="grid g3" id="labGauges"></div>
+        <div class="tablewrap" style="margin-top:12px"><table id="labQueueTable"></table></div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3>Cost of one cycle, and of one design that works</h3>
+          <div class="tablewrap"><table id="labCostTable"></table></div>
+          <div class="chartnote">A cycle that fails still costs money, so the cost of a design that works is
+            the cost of a cycle divided by the share of cycles that succeed.</div>
+        </div>
+        <div class="card">
+          <h3>Sensitivity: which dial is worth moving</h3>
+          <div class="sub">Each bar is the change in validated designs a year from moving one control a
+            standard step from its current position, holding everything else where it is.</div>
+          <div id="labSens"></div>
+          <div class="chartnote">Bars to the right improve throughput. The ordering changes as the settings
+            change, which is the point: the binding constraint moves.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Cycle length against one control at a time</h3>
+        <div class="sub">Pick a control. The curve shows the whole response rather than only the current point, so
+          flat stretches and cliffs are both visible.</div>
+        <div class="scrolltab" id="sweepPick"></div>
+        <div id="sweepChart"></div>
+        <div class="chartnote" id="sweepNote"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. DERIVATION ================= -->
+<section class="panel" id="p-derive" role="tabpanel">
+  <div class="pagehead">
+    <div class="eyebrow">How the model was built</div>
+    <h1>The model, one line at a time</h1>
+    <p class="lede">This tab builds the whole thing up from nothing. Each step adds one equation, says what
+      it is for, and gives the source or the reasoning for every number in it, including every exponent.
+      The live numbers come from whatever the model lab is currently set to, so a value changed there
+      changes the worked example here.</p>
+  </div>
+
+  <div class="callout q" style="margin-bottom:16px">
+    <div class="ch">What this model is, and what it is not</div>
+    It is arithmetic with its assumptions written down. It is not an econometric estimate, and none of the
+    coefficients were fitted to data, because the data needed to fit them does not exist in public: there
+    is no register of India's installed instruments, no published distribution of cycle times, and no
+    survey of design success rates. What the model does is make a set of claims about speed and capacity
+    explicit enough to be argued with. Where a number is a judgement it is labelled as one. Any reader who
+    disagrees with a value can move it and see the consequence, which is more useful than a single headline
+    estimate presented with false confidence.
+  </div>
+
+  <div class="grid g-32">
+    <div class="stack" id="derivationSteps"></div>
+    <div class="stack">
+      <div class="card" style="position:sticky;top:96px">
+        <h3>The model on one page</h3>
+        <div class="formula" id="fullFormula"></div>
+        <div class="chartnote">Every symbol above is defined in the steps on the left.</div>
+        <h4 style="margin-top:14px;margin-bottom:5px">Current values</h4>
+        <div id="deriveCurrent"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Every constant in the model, with its basis</h3>
+    <div class="sub">Sorted so the sourced values come first and the judgements after. If a figure here is
+      wrong, the place to argue is the basis column.</div>
+    <div class="tablewrap"><table id="paramTable"></table></div>
+  </div>
+
+  <div class="card">
+    <h3>What the model leaves out</h3>
+    <div class="prose" style="font-size:13.2px">
+      <p>Stating the omissions matters more than listing the features. The model has no people in it: it
+        does not represent the supply of trained operators, which several sources name as a binding
+        constraint in its own right. It treats the number of projects as fixed, so it cannot show entry and
+        exit of firms. It has one average project rather than a mix of easy and hard ones, which understates
+        the spread of outcomes. It has no learning by individual laboratories, only the national cost curve
+        on the economics tab. Regulatory time sits outside the loop entirely and appears only in the
+        conversion from a validated design to a product. Waiting times use the simplest queueing formula,
+        which assumes jobs arrive at random and are served in turn; a booking system with priority rules
+        would behave differently, usually better for the projects with priority and worse for the rest.</p>
+      <p>Some of those omissions push in opposite directions. Leaving out the supply of operators makes the
+        improvement from buying instruments look easier than it would be in practice. Leaving out the spread
+        of project difficulty makes the average cycle look more representative than it is. Neither is small,
+        and neither can be fixed without data that is not currently published.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. ECONOMICS ================= -->
+<section class="panel" id="p-econ" role="tabpanel">
+  <div class="pagehead">
+    <div class="eyebrow">Economics</div>
+    <h1>What the loop has to deliver for the published targets to hold</h1>
+    <p class="lede">India's bioeconomy was put at $195.3 billion in 2025, about 4.8% of GDP. The official
+      projections take it to $691 billion by 2035 and $2.6 trillion by 2047, the latter described as 8 to
+      10% of an envisaged $30 trillion economy. This tab works out what those numbers imply for the number
+      of designs that have to come out of the loop, and compares it with what the loop currently produces.</p>
+  </div>
+
+  <div class="grid g-23">
+    <div class="stack">
+      <div class="card">
+        <h3>The reported path and the projected one</h3>
+        <div id="pathChart"></div>
+        <div class="legend" id="pathLegend"></div>
+        <div class="chartnote" id="pathNote"></div>
+      </div>
+      <div class="grid g3" id="cagrTiles"></div>
+      <div class="callout w">
+        <div class="ch">Reading the growth rates</div>
+        <span id="cagrBlurb"></span>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <h3>Working the target backwards</h3>
+        <div class="sub">Rather than guessing how much output one design creates, this runs the chain in
+          reverse: from the target, to the part of it that has to be novel output, to the number of product
+          lines that implies, to the number of validated designs behind them. Every link is a dial.</div>
+        <div id="reqControls"></div>
+        <div class="formula live" id="reqFormula" style="margin-top:10px"></div>
+      </div>
+      <div class="readout">
+        <div class="bigline" id="reqHeadline"></div>
+        <div style="margin-top:11px" id="reqDetail"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>Cost per design that works, as experience accumulates</h3>
+      <div class="sub">Unit costs in manufacturing usually fall by a fixed percentage each time cumulative
+        output doubles. The relation was first written down for aircraft in 1936 and has held across many
+        industries since. It is applied here to the cost of producing a validated design.</div>
+      <div class="ctl">
+        <div class="top"><label for="learnRate">Cost fall per doubling of cumulative designs</label><span class="out" id="learnRateOut"></span></div>
+        <input type="range" id="learnRate" min="0" max="35" step="1" value="15">
+        <div class="hint">Published learning rates cluster between 10% and 30%. The exponent in the formula
+          is derived from this rate rather than chosen separately: b = −log₂(1 − rate).</div>
+      </div>
+      <div id="learnChart"></div>
+      <div class="formula live" id="learnFormula" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h3>Where the money goes in one cycle</h3>
+      <div class="sub">At the model lab's current settings. The instrument line is the one that export
+        controls and queueing both act on.</div>
+      <div class="grid g2" style="align-items:center">
+        <div id="costDonut"></div>
+        <div id="costLegend"></div>
+      </div>
+      <div class="tablewrap" style="margin-top:10px"><table id="econCostTable"></table></div>
+      <div class="chartnote">The labour line grows with cycle length, so a slow cycle costs more even when
+        nothing else changes. That is the quiet cost of a queue.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>The constraints the official roadmap itself names</h3>
+    <div class="sub">From the NITI Aayog roadmap of July 2026. These are listed here because the model's
+      recommendations should be judged against what the government has already identified.</div>
+    <div class="grid g2" id="roadmapGaps"></div>
+  </div>
+</section>
+
+<!-- ================= 9. GEOPOLITICS ================= -->
+<section class="panel" id="p-geo" role="tabpanel">
+  <div class="pagehead">
+    <div class="eyebrow">Economics and geopolitics</div>
+    <h1>The inputs come from one direction and the instruments from another</h1>
+    <p class="lede">India's position has a shape that is easy to miss when the bioeconomy is discussed as a
+      single sector. The consumables that the building side runs on come mostly from China. The instruments
+      that the reading side runs on come mostly from the United States, Germany, Japan and their
+      manufacturing bases in Singapore and central Europe. Those two supply lines are exposed to different
+      policies, and the exposure is not symmetric.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>The two supply lines, side by side</h3>
+      <div class="sub">India's imports in 2025, US$ million, by 6-digit customs code. The darker part of
+        each bar is China's share.</div>
+      <div id="importBars"></div>
+      <div class="legend"><span><i style="background:#8B3F5B"></i>From China</span><span><i style="background:#C07D93"></i>From everywhere else</span></div>
+      <div class="chartnote">Source: DGCI&amp;S trade statistics. The codes are grouped as customs groups them,
+        which is imperfect: nucleic acids share a code with other heterocyclic compounds, and no customs
+        code isolates sequencers.</div>
+    </div>
+    <div class="card">
+      <h3>Two instruments, two very different origins</h3>
+      <div class="sub">Where India's imports of mass spectrometers and electron microscopes came from in 2025.</div>
+      <div class="grid g2">
+        <div><div class="tiny" style="text-align:center;margin-bottom:4px">Mass spectrometers<br><span class="muted">HS 902781</span></div><div id="msDonut"></div><div id="msLegend"></div></div>
+        <div><div class="tiny" style="text-align:center;margin-bottom:4px">Electron microscopes<br><span class="muted">HS 901210</span></div><div id="emDonut"></div><div id="emLegend"></div></div>
+      </div>
+      <div class="callout c" style="margin-top:12px">
+        <div class="ch">What that pattern means</div>
+        China supplied 0.4% of India's mass spectrometer imports and 2.7% of its electron microscope
+        imports in 2025. The instruments come from jurisdictions that have begun writing export rules for
+        exactly this equipment. The consumables come from the jurisdiction that has begun writing export
+        rules for biomedicine technology. India is therefore exposed on both sides of the loop, to
+        different capitals, through different mechanisms.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>China's share of India's input imports, over time</h3>
+    <div class="sub">The share has risen on both lines. Imports also grew in value, so this is not a case of
+      one source replacing another in a shrinking market.</div>
+    <div class="grid g2">
+      <div>
+        <div class="tiny" style="margin-bottom:4px">Enzymes and prepared enzymes, HS 3507</div>
+        <div id="enzChart"></div>
+      </div>
+      <div>
+        <div class="tiny" style="margin-bottom:4px">Nucleic acids and other heterocyclic compounds, HS 293499</div>
+        <div id="nucChart"></div>
+      </div>
+    </div>
+    <div class="legend"><span><i style="background:#A8546F"></i>Total imports, $mn (left axis)</span><span><i style="background:#3F7F80"></i>China's share, % (right axis)</span></div>
+    <div class="chartnote">2026 covers January to September. Source: DGCI&amp;S.</div>
+  </div>
+
+  <div class="grid g-23">
+    <div class="card">
+      <h3>What has actually been done, and when</h3>
+      <div class="sub">Policy and control measures that touch these tools. Filter by origin.</div>
+      <div class="scrolltab" id="tlFilter"></div>
+      <div id="timeline"></div>
+    </div>
+    <div class="stack stick">
+      <div class="card">
+        <h3>Run a shock through the model</h3>
+        <div class="sub">These are the same dials as in the model lab, gathered here so the trade position
+          and its consequence sit on one screen. They carry no probability: each one answers what a
+          disruption of that depth would do to the loop.</div>
+        <div id="geoControls"></div>
+      </div>
+      <div class="readout">
+        <div class="bigline" id="geoHeadline"></div>
+        <div style="margin-top:11px" id="geoDetail"></div>
+      </div>
+      <div class="callout i">
+        <div class="ch">The asymmetry worth stating plainly</div>
+        <span id="geoAsym"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>China's position in the sector, and what follows for India</h3>
+    <div class="grid g2">
+      <div class="prose" style="font-size:13.2px">
+        <p>China named biomanufacturing a future industry in its 15th Five-Year Plan for 2026 to 2030, in the
+          same group as quantum technology, hydrogen and fusion power, and more than twenty provincial
+          governments have added their own funding and facilities. Its position in the sector was built on
+          the parts of it that are industrial rather than scientific: fermentation capacity, active
+          pharmaceutical ingredients, peptide synthesis and contract research and manufacturing. That is the
+          same part of the value chain where India's bioeconomy is concentrated, which makes China a
+          competitor in India's existing business and a supplier of India's research inputs at the same
+          time.</p>
+        <p>In October 2026 China proposed adding 40 technologies in artificial intelligence, biomedicine and
+          photovoltaics to its catalogue of technologies that may not be exported or need a licence. The
+          biomedicine entries include proprietary cell and gene therapy process platforms in the prohibited
+          column. Pre-export registration applied from the day the draft was published. A country that
+          supplies a large share of another's enzymes and nucleotides, and that has begun to control the
+          export of process technology, has more than one instrument available to it.</p>
+        <p>On the other side, the United States moved high-parameter flow cytometers and some liquid
+          chromatography mass spectrometers into a new export control number in January 2025, with the
+          reason given that such instruments generate the large biological datasets used to develop AI
+          models for biology. The BIOSECURE Act became law in December 2025 and closes federal procurement
+          and grants to designated biotechnology companies of concern. Neither measure is aimed at India,
+          and both change the terms on which India buys and sells.</p>
+      </div>
+      <div class="stack">
+        <div class="callout q">
+          <div class="ch">The practical reading for India</div>
+          What follows here comes from the trade data rather than from any view about intentions. Input
+          dependence is concentrated enough that a licensing requirement in one jurisdiction would be felt
+          in Indian laboratories within a quarter. Instrument dependence is concentrated in a small number
+          of suppliers who are themselves now subject to control lists, which makes procurement timelines a
+          policy variable as well as a budget variable. India's own position in fermentation and contract
+          manufacturing is a bargaining asset in both directions, which is a different thing from being
+          self-reliant.
+        </div>
+        <div class="card" style="box-shadow:none">
+          <h4>Concentration at a glance</h4>
+          <div class="tablewrap"><table id="concTable"></table></div>
+          <div class="chartnote">A single source above 50% of imports is usually taken as a dependence
+            threshold in trade analysis; above 70% the options inside one quarter are few.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10. PATHWAYS ================= -->
+<section class="panel" id="p-path" role="tabpanel">
+  <div class="pagehead">
+    <div class="eyebrow">Pathways</div>
+    <h1>What the current settings add up to</h1>
+    <p class="lede">This tab reads whatever has been set in the model lab and describes it: which pathway
+      the country is on, what the loop produces, how that compares with the published target, and what
+      would change it. The recommendations below appear because of the settings, and each one says which
+      quantity triggered it.</p>
+  </div>
+
+  <div class="grid g-32">
+    <div class="stack">
+      <div class="readout">
+        <div class="pillrow" id="pathTags" style="margin-bottom:9px"></div>
+        <h2 id="pathTitle" style="margin-bottom:6px"></h2>
+        <div class="prose" style="font-size:13.6px;max-width:none" id="pathBody"></div>
+      </div>
+
+      <div class="card">
+        <h3>The cycle as a flow, with the losses marked</h3>
+        <div class="sub">A hundred cycles started, and what becomes of them at the current hit rate and
+          conversion assumptions.</div>
+        <div id="funnelChart"></div>
+        <div class="chartnote" id="funnelNote"></div>
+      </div>
+
+      <div class="card">
+        <h3>Where this sits against the other pathways</h3>
+        <div class="sub">The same model run under four named settings, for comparison. The current settings
+          are marked.</div>
+        <div class="tablewrap"><table id="pathCompare"></table></div>
+        <div class="chartnote">These four are not forecasts. They are points chosen to show the shape of the
+          response surface: what changes when only the build side improves, when only the reading side
+          improves, and when both do.</div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <h3>What follows from these settings</h3>
+        <div class="sub">Ordered by how much the model says they matter at this point. Each carries the
+          quantity that triggered it and a link to the source behind the claim.</div>
+        <div id="recs"></div>
+      </div>
+      <div class="card">
+        <h3>Recommendations that did not trigger</h3>
+        <div class="sub">Listed so the rule set is visible in full rather than only when it fires.</div>
+        <div id="recsOff"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11. SOURCES ================= -->
+<section class="panel" id="p-src" role="tabpanel">
+  <div class="pagehead">
+    <div class="eyebrow">Data, sources and words</div>
+    <h1>Every number, where it came from, and what it means</h1>
+    <p class="lede">Each figure used anywhere on this site appears below with a link to its source. Trade
+      figures come from India's own customs statistics. Structure counts come from the Protein Data Bank's
+      records. Policy figures come from the department or ministry that published them. Where a number is
+      an assumption of the model rather than a measurement, it is listed on the derivation tab instead,
+      marked as an assumption.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Figures used on this site</h3>
+      <div class="tablewrap"><table id="factTable"></table></div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <h3>Sources in full</h3>
+        <div id="srcList"></div>
+      </div>
+      <div class="card">
+        <h3>Notes on the data</h3>
+        <div class="prose" style="font-size:12.8px">
+          <p>Customs codes are imperfect proxies for research inputs. HS 293499 covers nucleic acids along
+            with other heterocyclic compounds, so it includes material that is not destined for a
+            laboratory. HS 3507 covers industrial enzymes used in food and textiles as well as the research
+            enzymes used in assembly and PCR. No customs code isolates DNA sequencers, which is why the
+            instrument counts in the model are assumptions rather than measurements.</p>
+          <p>The Protein Data Bank counts entries, not distinct proteins, and many entries are the same
+            protein bound to different molecules. The 2026 figures run to the release of 18 November 2026.
+            The prediction database is not simply cumulative: its 2025 release removed entries as well as
+            adding them.</p>
+          <p>The sequencing cost series is a production cost at specialist centres funded by one American
+            institute. It excludes library preparation, quality control and analysis, so it is a useful
+            index of technology rather than a price a laboratory pays. The series ends in 2022.</p>
+          <p>India's bioeconomy size comes from an annual industry report rather than from national
+            accounts, and its definition has changed between editions. The figures should be read as a
+            consistent series only from about 2022.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Glossary</h3>
+    <div class="sub">Every term that appears in bold or in passing anywhere on the site.</div>
+    <div class="grid g2" id="glossary"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>An interactive companion to the explainer <i>Reading, Writing and Computing Biology</i>, November 2026.
+    The model in the lab is arithmetic with its assumptions stated; it is not an estimate fitted to data,
+    and the derivation tab says so for each coefficient.</div>
+  <div style="margin-top:7px">Built as a static page. No analytics, no cookies, no external requests: it runs
+    from a local file or from GitHub Pages without a network connection.</div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/model.js"></script>
+<script src="assets/js/sim.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
